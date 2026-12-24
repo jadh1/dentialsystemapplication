@@ -4,11 +4,11 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -16,13 +16,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npx expo export --platform all --max-workers 2
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: |
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          google-chrome --version
       - run: |
           python -m http.server 8079 -d dist --bind 127.0.0.1 &
           trap 'kill $!' EXIT
-          python tests/viewport.py
+          CHROMIUM_PATH="$(command -v google-chrome)" python tests/viewport.py
