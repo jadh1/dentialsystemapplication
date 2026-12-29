@@ -39,3 +39,13 @@ python -m http.server 8079 -d dist --bind 127.0.0.1
 Run `python tests/viewport.py` in another terminal. Set CAPTURES to an existing output directory for screenshots. The tests exercise English, Arabic, French, two themes and responsive layouts at 320 × 640, 390 × 844 and 430 × 932. Local clean install, type checking, 27 Jest cases and all three exports passed. A bundle export does not install or run an app on a phone.
 
 Expo keeps one typed UI, SVG renderer, safe-area handling and native capture controls for both platforms. Flutter would need a Dart port and separate native apps would require two UI implementations. The selection follows the approved direction. Runtime comparisons remain pending. Measure cold launch, repeated tooth selection, profile switching, memory and screen reader behavior on matched release devices before accepting DAPP-002 or 098.
+
+
+## Product and engineering overview
+
+Dentisflow Mobile is a patient-facing dental application project built with Expo, React Native and TypeScript for Android and iOS. Its illustrated dental guide, multilingual interface and clinic-link workflows demonstrate mobile healthcare UX and integration with the Dentisflow system.
+
+### Development status
+
+This is a development build, not a released clinical application. Sample data is fictional; native-device performance and accessibility acceptance remain pending as described above. The illustrated guide is not a diagnostic tool.
+
